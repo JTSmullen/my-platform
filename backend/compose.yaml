@@ -1,0 +1,26 @@
+name: portfolio-library-lab
+services:
+  api:
+    build: .
+    environment:
+      LAB_BIND: 0.0.0.0
+      LAB_JWT_KEY: file:/run/portfolio-lab/key.pem
+      LAB_ORIGIN_GUARD: ${LAB_ORIGIN_GUARD:?configure an independent origin secret}
+    volumes:
+      - type: bind
+        source: ${LAB_JWT_KEY_FILE:?set the path to an independent key}
+        target: /run/portfolio-lab/key.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:${LAB_HOST_PORT:-18088}:8088"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    cpus: 0.50
+    pids_limit: 100
+    restart: unless-stopped
