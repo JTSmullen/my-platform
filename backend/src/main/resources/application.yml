@@ -1,0 +1,41 @@
+server:
+  address: ${LAB_BIND:127.0.0.1}
+  port: ${LAB_PORT:8088}
+  forward-headers-strategy: none
+  servlet:
+    context-path: /lab-api
+  tomcat:
+    max-connections: 128
+    threads:
+      max: 16
+      min-spare: 2
+
+spring:
+  application:
+    name: portfolio-library-lab
+
+autoauth:
+  private-key: ${LAB_JWT_KEY}
+  issuer: joshsmullen-portfolio-lab
+  audience: joshsmullen-portfolio-lab
+  expiration-minutes: 1
+  refresh-expiration-minutes: 10
+  cookie-name: PORTFOLIO_LAB_ACCESS
+  refresh-cookie-name: PORTFOLIO_LAB_REFRESH
+  cookie-secure: ${LAB_SECURE_COOKIES:true}
+  cookie-same-site: Strict
+  swagger-public: false
+
+autolimit:
+  namespace: portfolio-library-lab
+  pre-auth-rate-limit: 25
+  max-tracked-keys: 10000
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+lab:
+  origin-guard: ${LAB_ORIGIN_GUARD:}
