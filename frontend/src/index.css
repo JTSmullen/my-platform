@@ -1,18 +1,20 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #f0f4f2;
-  background: #101619;
+  color: #192923;
+  background: #f6f8f3;
   font-synthesis: none;
   line-height: 1.55;
-  --ink: #f0f4f2;
-  --muted: #b3c4bf;
-  --mint: #a3f1d6;
-  --line: #32433f;
+  --ink: #192923;
+  --muted: #4b5d53;
+  --accent: #195243;
+  --paper: #f6f8f3;
+  --line: #bccbc1;
   --mono: ui-monospace, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .24em; }
-a:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
-h1, h2, h3, p, figure { margin: 0; }
+:focus-visible { outline: 2px solid #1b755d; outline-offset: 4px; }
+h1, h2, h3, p, figure, ol { margin: 0; }
+button { font: inherit; }
